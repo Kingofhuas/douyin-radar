@@ -149,7 +149,7 @@ if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)
     const openBrowser=process.argv.includes('--open') ? async address=>{
       try { await openDashboard(address) }
       catch {
-        console.error('未能自动打开默认浏览器，请手动访问 '+address)
+        console.error('未能自动打开浏览器，请手动访问 '+address)
         process.exitCode=1
       }
     } : undefined

@@ -10,7 +10,7 @@
 
 准备 [Node.js](https://nodejs.org/zh-cn/download) 24，或 22.13 及以上的 22.x 版本。项目使用 [Node.js 内置 SQLite](https://nodejs.org/download/release/v22.13.0/docs/api/sqlite.html)。
 
-Windows 解压后双击 **开始.cmd** 或 **start.cmd**，服务就绪后会在默认浏览器打开榜单。使用期间请保留启动窗口。再次双击会打开已运行的选题雷达，无需重启。也可在项目根目录执行以下命令。
+Windows 解压后双击 **开始.cmd** 或 **start.cmd**，服务就绪后自动打开榜单。启动器优先使用 Edge，找不到或无法启动时调用系统默认浏览器，不会改动默认浏览器设置。使用期间请保留启动窗口。再次双击会打开已运行的选题雷达，无需重启。也可在项目根目录执行以下命令。
 
 ```sh
 node server.mjs --open
