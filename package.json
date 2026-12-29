@@ -6,7 +6,7 @@
   "private": true,
   "engines": { "node": "^22.13.0 || >=24" },
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node server.mjs --open",
     "test": "node --test",
     "preview": "node scripts/build-preview.mjs"
   }

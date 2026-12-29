@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve,join } from 'node:path'
-import { spawn } from 'node:child_process'
+import { launch, openDashboard } from './lib/launch.mjs'
 import { Store } from './lib/store.mjs'
 import { windows } from './lib/trends.mjs'
 import { Collector } from './lib/collector.mjs'
@@ -100,6 +100,10 @@ export function createApp({filename=':memory:',token='',fetcher}={}) {
     }
     try {
       const {pathname,searchParams:q}=new URL(req.url,'http://'+host)
+      if (req.method==='HEAD' && pathname==='/') {
+        res.writeHead(200,{'X-Douyin-Radar':'1'})
+        return res.end()
+      }
       if (req.method==='GET') {
         const file=pathname==='/'?'index.html':pathname.slice(1)
         if (assets.has(file)) return send(200,readFileSync(join(root,'public',file)),assets.get(file))
@@ -131,7 +135,7 @@ export function createApp({filename=':memory:',token='',fetcher}={}) {
       send(400,{error:err.message})
     }
   })
-  server.on('close',()=>{collector.schedule(0);db.close()})
+  server.once('close',()=>{collector.schedule(0);db.close()})
   return server
 }
 
@@ -141,14 +145,18 @@ if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)
   check(Number.isInteger(port)&&port>0&&port<=65535,'PORT 需为 1 到 65535 的整数。')
   mkdirSync(join(root,'data'),{recursive:true})
   const server=createApp({filename:join(root,'data','radar.sqlite'),token:process.env.TIKHUB_TOKEN})
-  const address='http://127.0.0.1:'+port
-  server.on('error',error=>{
-    console.error(error.code==='EADDRINUSE'?address+' 已被占用，请检查是否已启动，或修改 .env 中的 PORT。':error.message)
+  try {
+    const openBrowser=process.argv.includes('--open') ? async address=>{
+      try { await openDashboard(address) }
+      catch {
+        console.error('未能自动打开默认浏览器，请手动访问 '+address)
+        process.exitCode=1
+      }
+    } : undefined
+    const {address,reused}=await launch(server,{port,openBrowser})
+    console.log('选题雷达  '+address+(reused?'   已在运行':'   按 Ctrl+C 停止服务'))
+  } catch (error) {
+    console.error(error.code==='EADDRINUSE'?'端口 '+port+' 已被占用，请检查是否已启动，或修改 .env 中的 PORT。':error.message)
     process.exitCode=1
-  })
-  server.listen(port,'127.0.0.1',()=>{
-    console.log('选题雷达  '+address+'   按 Ctrl+C 停止服务')
-    if (process.argv.includes('--open')&&process.platform==='win32')
-      spawn('rundll32.exe',['url.dll,FileProtocolHandler',address],{windowsHide:true,stdio:'ignore'}).on('error',()=>console.log('请在浏览器打开 '+address))
-  })
+  }
 }

@@ -1,6 +1,8 @@
 @echo off
 setlocal
+chcp 65001 >nul
 cd /d "%~dp0"
+title Douyin Radar
 set "RADAR_NODE=node"
 where.exe node.exe >nul 2>nul
 if errorlevel 1 if exist "%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" set "RADAR_NODE=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe"
@@ -10,5 +12,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+echo 正在启动选题雷达，浏览器将自动打开。使用期间请保留此窗口。
 "%RADAR_NODE%" server.mjs --open
 if errorlevel 1 pause

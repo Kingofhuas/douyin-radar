@@ -8,13 +8,15 @@
 
 ## 先试一次
 
-准备 [Node.js](https://nodejs.org/zh-cn/download) 24，或 22.13 及以上的 22.x 版本。项目使用 [Node.js 内置 SQLite](https://nodejs.org/download/release/v22.13.0/docs/api/sqlite.html)。Windows 解压后双击 **start.cmd**。也可在项目根目录执行以下命令。
+准备 [Node.js](https://nodejs.org/zh-cn/download) 24，或 22.13 及以上的 22.x 版本。项目使用 [Node.js 内置 SQLite](https://nodejs.org/download/release/v22.13.0/docs/api/sqlite.html)。
+
+Windows 解压后双击 **开始.cmd** 或 **start.cmd**，服务就绪后会在默认浏览器打开榜单。使用期间请保留启动窗口。再次双击会打开已运行的选题雷达，无需重启。也可在项目根目录执行以下命令。
 
 ```sh
-node server.mjs
+node server.mjs --open
 ```
 
-在浏览器打开 [本机工作台](http://127.0.0.1:4173)。按 Ctrl+C 停止服务。端口被占用时可以将 `.env.example` 复制为 `.env`，修改 `PORT` 后重启。
+如需只启动服务，可执行 `node server.mjs`，手动访问 [本机工作台](http://127.0.0.1:4173)。按 Ctrl+C 停止服务。端口被占用时可以将 `.env.example` 复制为 `.env`，修改 `PORT` 后重启。
 
 1. 默认进入「演示空间」，内含 8 个虚构账号和 16 条作品。先按「新增点赞」找热度，再用「涨幅最高」观察体量较小的作品。用筛选按钮设置最低累计点赞，减少小基数引起的排序波动。
 2. 点右侧热门话题查看关联作品。点视频标题看采集区间和 3 个拍摄角度，写下自己的开头或镜头安排。拍摄建议由本地关键词和文案模板生成，遇到模糊标题时会给出通用建议。
