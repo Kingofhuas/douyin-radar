@@ -1,0 +1,13 @@
+{
+  "name": "douyin-radar",
+  "version": "0.1.0",
+  "description": "本地运行的抖音选题追踪与点赞增长分析工具",
+  "type": "module",
+  "private": true,
+  "engines": { "node": "^22.13.0 || >=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "preview": "node scripts/build-preview.mjs"
+  }
+}
